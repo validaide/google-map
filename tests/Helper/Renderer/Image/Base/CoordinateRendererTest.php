@@ -20,12 +20,25 @@ use PHPUnit\Framework\TestCase;
  */
 class CoordinateRendererTest extends TestCase
 {
-    private CoordinateRenderer $coordinateRenderer;
+    private ?CoordinateRenderer $coordinateRenderer = null;
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $this->coordinateRenderer = new CoordinateRenderer();
     }
+
+    protected function tearDown(): void
+    {
+        $this->coordinateRenderer = null;
+
+        parent::tearDown();
+    }
+
+    /*****************************************************************************/
+    /* Tests
+    /*****************************************************************************/
 
     public function testRender()
     {
@@ -33,5 +46,17 @@ class CoordinateRendererTest extends TestCase
             '1.234568,2.345679',
             $this->coordinateRenderer->render(new Coordinate(1.23456781, 2.34567891))
         );
+    }
+
+    public function testRenderWithDegreesBelowOneTenThousandth()
+    {
+        // Arrange
+        $coordinate = new Coordinate(51.4779, -0.00005);
+
+        // Act
+        $rendered = $this->coordinateRenderer->render($coordinate);
+
+        // Assert
+        $this->assertSame('51.4779,-0.00005', $rendered);
     }
 }

@@ -63,4 +63,16 @@ class Coordinate implements VariableAwareInterface
     {
         $this->noWrap = $noWrap;
     }
+
+    // Plain decimals for Google URLs: a float cast to string gives E-notation below 0.0001, which Google can't read
+    public static function formatDegrees(float $degrees, int $decimals = 7): string
+    {
+        $formatted = sprintf('%.'.$decimals.'F', $degrees);
+
+        if (str_contains($formatted, '.')) {
+            $formatted = rtrim(rtrim($formatted, '0'), '.');
+        }
+
+        return $formatted === '-0' ? '0' : $formatted;
+    }
 }
