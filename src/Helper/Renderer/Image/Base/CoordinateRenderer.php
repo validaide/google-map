@@ -20,6 +20,6 @@ class CoordinateRenderer
 {
     public function render(Coordinate $coordinate): string
     {
-        return round($coordinate->getLatitude(), 6).','.round($coordinate->getLongitude(), 6);
+        return Coordinate::formatDegrees($coordinate->getLatitude(), 6).','.Coordinate::formatDegrees($coordinate->getLongitude(), 6);
     }
 }

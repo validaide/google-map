@@ -22,15 +22,29 @@ use PHPUnit\Framework\TestCase;
  */
 class CoordinateLocationTest extends TestCase
 {
-    private CoordinateLocation $coordinateLocation;
+    private ?CoordinateLocation $coordinateLocation = null;
 
-    private Coordinate|MockObject $coordinate;
+    private Coordinate|MockObject|null $coordinate = null;
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $this->coordinate = $this->createCoordinateMock();
         $this->coordinateLocation = new CoordinateLocation($this->coordinate);
     }
+
+    protected function tearDown(): void
+    {
+        $this->coordinateLocation = null;
+        $this->coordinate = null;
+
+        parent::tearDown();
+    }
+
+    /*****************************************************************************/
+    /* Tests
+    /*****************************************************************************/
 
     public function testInheritance()
     {
@@ -62,6 +76,18 @@ class CoordinateLocationTest extends TestCase
             ->will($this->returnValue(2.3));
 
         $this->assertSame('1.2,2.3', $this->coordinateLocation->buildQuery());
+    }
+
+    public function testBuildQueryWithDegreesBelowOneTenThousandth()
+    {
+        // Arrange
+        $this->coordinateLocation->setCoordinate(new Coordinate(51.4779, -0.00005));
+
+        // Act
+        $query = $this->coordinateLocation->buildQuery();
+
+        // Assert
+        $this->assertSame('51.4779,-0.00005', $query);
     }
 
     private function createCoordinateMock(): MockObject|Coordinate
