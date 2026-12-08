@@ -13,7 +13,7 @@ class PlaceAutocompleteResponseNormalizer extends Normalizer implements Denormal
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): PlaceAutocompleteResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): PlaceAutocompleteResponse
     {
         $placeAutocompleteResponse = new PlaceAutocompleteResponse();
 
@@ -28,8 +28,15 @@ class PlaceAutocompleteResponseNormalizer extends Normalizer implements Denormal
         return $placeAutocompleteResponse;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return PlaceAutocompleteResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            PlaceAutocompleteResponse::class => true,
+        ];
     }
 }

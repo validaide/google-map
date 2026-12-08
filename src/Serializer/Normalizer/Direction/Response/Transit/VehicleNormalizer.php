@@ -9,7 +9,7 @@ use Ivory\GoogleMap\Service\Direction\Response\Transit\DirectionTransitVehicle;
 
 class VehicleNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DirectionTransitVehicle
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DirectionTransitVehicle
     {
         $vehicle = new DirectionTransitVehicle();
 
@@ -21,8 +21,15 @@ class VehicleNormalizer extends Normalizer
         return $vehicle;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DirectionTransitVehicle::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DirectionTransitVehicle::class => true,
+        ];
     }
 }
