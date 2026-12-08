@@ -11,7 +11,7 @@ class PlaceAutocompleteTermNormalizer implements DenormalizerAwareInterface, Den
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): PlaceAutocompleteTerm
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): PlaceAutocompleteTerm
     {
         $term = new PlaceAutocompleteTerm();
 
@@ -21,8 +21,15 @@ class PlaceAutocompleteTermNormalizer implements DenormalizerAwareInterface, Den
         return $term;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return PlaceAutocompleteTerm::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            PlaceAutocompleteTerm::class => true,
+        ];
     }
 }

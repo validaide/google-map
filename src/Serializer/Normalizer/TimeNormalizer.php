@@ -12,13 +12,20 @@ class TimeNormalizer implements DenormalizerAwareInterface, DenormalizerInterfac
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Time
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Time
     {
         return new Time(new DateTime('@' . $data['value']), $data['time_zone'], $data['text']);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Time::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Time::class => true,
+        ];
     }
 }
