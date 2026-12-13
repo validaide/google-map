@@ -146,6 +146,6 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
 
     private function buildCoordinate(Coordinate $coordinate): string
     {
-        return $coordinate->getLatitude().','.$coordinate->getLongitude();
+        return Coordinate::formatDegrees($coordinate->getLatitude()).','.Coordinate::formatDegrees($coordinate->getLongitude());
     }
 }

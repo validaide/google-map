@@ -15,9 +15,9 @@ class AddressComponentNormalizer implements DenormalizerAwareInterface, Denormal
     {
         $addressComponent = new AddressComponent();
 
-        $addressComponent->setLongName($data['long_name']);
-        $addressComponent->setShortName($data['short_name']);
-        $addressComponent->setTypes($data['types']);
+        $addressComponent->setLongName($data['long_name'] ?? null);
+        $addressComponent->setShortName($data['short_name'] ?? null);
+        $addressComponent->setTypes($data['types'] ?? []);
 
         return $addressComponent;
     }

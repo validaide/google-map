@@ -91,7 +91,7 @@ class DirectionGeocoded
     public function setTypes(?array $types): void
     {
         $this->types = [];
-        $this->addTypes($types);
+        $this->addTypes($types ?? []);
     }
 
     /**
