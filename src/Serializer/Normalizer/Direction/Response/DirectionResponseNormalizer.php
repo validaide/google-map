@@ -13,7 +13,7 @@ class DirectionResponseNormalizer implements DenormalizerAwareInterface, Denorma
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): DirectionResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DirectionResponse
     {
         $directionResponse = new DirectionResponse();
 
@@ -28,8 +28,15 @@ class DirectionResponseNormalizer implements DenormalizerAwareInterface, Denorma
         return $directionResponse;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DirectionResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DirectionResponse::class => true,
+        ];
     }
 }

@@ -11,7 +11,7 @@ use Ivory\GoogleMap\Service\Direction\Response\Transit\DirectionTransitVehicle;
 
 class LineNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DirectionTransitLine
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DirectionTransitLine
     {
         $details = new DirectionTransitLine();
 
@@ -30,8 +30,15 @@ class LineNormalizer extends Normalizer
         return $details;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DirectionTransitLine::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DirectionTransitLine::class => true,
+        ];
     }
 }

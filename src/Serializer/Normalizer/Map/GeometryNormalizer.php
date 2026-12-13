@@ -9,7 +9,7 @@ use Ivory\GoogleMap\Service\Base\Geometry;
 
 class GeometryNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): Geometry
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Geometry
     {
         $place = new Geometry();
 
@@ -21,8 +21,15 @@ class GeometryNormalizer extends Normalizer
         return $place;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Geometry::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Geometry::class => true,
+        ];
     }
 }

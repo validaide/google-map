@@ -11,7 +11,7 @@ class PlusCodeNormalizer implements DenormalizerAwareInterface, DenormalizerInte
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): PlusCode
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): PlusCode
     {
         $plusCode = new PlusCode();
 
@@ -21,8 +21,15 @@ class PlusCodeNormalizer implements DenormalizerAwareInterface, DenormalizerInte
         return $plusCode;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return PlusCode::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            PlusCode::class => true,
+        ];
     }
 }

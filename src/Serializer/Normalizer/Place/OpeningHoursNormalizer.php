@@ -12,7 +12,7 @@ class OpeningHoursNormalizer implements DenormalizerAwareInterface, Denormalizer
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): OpeningHours
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): OpeningHours
     {
         $openingHours = new OpeningHours();
 
@@ -31,8 +31,15 @@ class OpeningHoursNormalizer implements DenormalizerAwareInterface, Denormalizer
         return $openingHours;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return OpeningHours::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            OpeningHours::class => true,
+        ];
     }
 }

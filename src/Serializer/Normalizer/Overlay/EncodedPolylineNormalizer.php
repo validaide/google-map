@@ -9,13 +9,20 @@ use Ivory\GoogleMap\Service\Direction\Response\DirectionRoute;
 
 class EncodedPolylineNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): EncodedPolyline
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): EncodedPolyline
     {
         return new EncodedPolyline($data['points']);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return EncodedPolyline::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            EncodedPolyline::class => true,
+        ];
     }
 }

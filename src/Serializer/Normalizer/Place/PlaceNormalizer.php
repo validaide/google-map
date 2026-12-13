@@ -14,7 +14,7 @@ use Ivory\GoogleMap\Service\Place\Base\Review;
 
 class PlaceNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): Place
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Place
     {
         $place = new Place();
 
@@ -61,8 +61,15 @@ class PlaceNormalizer extends Normalizer
         return $place;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Place::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Place::class => true,
+        ];
     }
 }

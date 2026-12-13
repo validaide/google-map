@@ -12,7 +12,7 @@ class PhotoNormalizer implements DenormalizerAwareInterface, DenormalizerInterfa
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Photo
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Photo
     {
         $photo = new Photo();
 
@@ -25,8 +25,15 @@ class PhotoNormalizer implements DenormalizerAwareInterface, DenormalizerInterfa
         return $photo;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Photo::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Photo::class => true,
+        ];
     }
 }
