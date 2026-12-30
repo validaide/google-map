@@ -14,7 +14,7 @@ class PlaceAutocompletePredictionNormalizer extends Normalizer implements Denorm
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): PlaceAutocompletePrediction
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): PlaceAutocompletePrediction
     {
         $prediction = new PlaceAutocompletePrediction();
 
@@ -40,8 +40,15 @@ class PlaceAutocompletePredictionNormalizer extends Normalizer implements Denorm
         return $prediction;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return PlaceAutocompletePrediction::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            PlaceAutocompletePrediction::class => true,
+        ];
     }
 }

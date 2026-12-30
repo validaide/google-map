@@ -12,7 +12,7 @@ class BoundNormalizer implements DenormalizerAwareInterface, DenormalizerInterfa
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Bound
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Bound
     {
         $coordinate = new Bound();
 
@@ -22,8 +22,15 @@ class BoundNormalizer implements DenormalizerAwareInterface, DenormalizerInterfa
         return $coordinate;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Bound::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Bound::class => true,
+        ];
     }
 }

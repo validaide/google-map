@@ -17,7 +17,7 @@ use Ivory\GoogleMap\Service\Direction\Response\Transit\DirectionTransitDetails;
 
 class StepNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DirectionStep
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DirectionStep
     {
         $step = new DirectionStep();
 
@@ -33,8 +33,15 @@ class StepNormalizer extends Normalizer
         return $step;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DirectionStep::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DirectionStep::class => true,
+        ];
     }
 }

@@ -12,7 +12,7 @@ class PlaceSearchResponseNormalizer implements DenormalizerAwareInterface, Denor
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): PlaceSearchResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): PlaceSearchResponse
     {
         $term = new PlaceSearchResponse();
 
@@ -25,8 +25,15 @@ class PlaceSearchResponseNormalizer implements DenormalizerAwareInterface, Denor
         return $term;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return PlaceSearchResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            PlaceSearchResponse::class => true,
+        ];
     }
 }

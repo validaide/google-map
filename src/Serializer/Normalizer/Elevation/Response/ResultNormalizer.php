@@ -8,7 +8,7 @@ use Ivory\GoogleMap\Service\Elevation\Response\ElevationResult;
 
 class ResultNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): ElevationResult
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): ElevationResult
     {
         $result = new ElevationResult();
 
@@ -19,8 +19,15 @@ class ResultNormalizer extends Normalizer
         return $result;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return ElevationResult::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            ElevationResult::class => true,
+        ];
     }
 }

@@ -8,7 +8,7 @@ use Ivory\GoogleMap\Service\Geocoder\Response\GeocoderResult;
 
 class GeocoderResponseNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): GeocoderResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): GeocoderResponse
     {
         $geocoderResponse = new GeocoderResponse();
 
@@ -20,8 +20,15 @@ class GeocoderResponseNormalizer extends Normalizer
         return $geocoderResponse;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return GeocoderResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            GeocoderResponse::class => true,
+        ];
     }
 }

@@ -8,7 +8,7 @@ use Ivory\GoogleMap\Service\DistanceMatrix\Response\DistanceMatrixRow;
 
 class DistanceMatrixResponseNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DistanceMatrixResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DistanceMatrixResponse
     {
         $distanceMatrixResponse = new DistanceMatrixResponse();
 
@@ -22,8 +22,15 @@ class DistanceMatrixResponseNormalizer extends Normalizer
         return $distanceMatrixResponse;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DistanceMatrixResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DistanceMatrixResponse::class => true,
+        ];
     }
 }

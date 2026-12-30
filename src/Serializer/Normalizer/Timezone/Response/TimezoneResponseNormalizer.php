@@ -13,7 +13,7 @@ class TimezoneResponseNormalizer implements DenormalizerAwareInterface, Denormal
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): TimeZoneResponse
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): TimeZoneResponse
     {
         $term = new TimeZoneResponse();
 
@@ -26,8 +26,15 @@ class TimezoneResponseNormalizer implements DenormalizerAwareInterface, Denormal
         return $term;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return TimeZoneResponse::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            TimeZoneResponse::class => true,
+        ];
     }
 }

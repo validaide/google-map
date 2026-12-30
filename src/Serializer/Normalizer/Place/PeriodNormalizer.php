@@ -15,7 +15,7 @@ class PeriodNormalizer implements DenormalizerAwareInterface, DenormalizerInterf
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Period
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Period
     {
         $place = new Period();
 
@@ -25,8 +25,15 @@ class PeriodNormalizer implements DenormalizerAwareInterface, DenormalizerInterf
         return $place;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Period::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Period::class => true,
+        ];
     }
 }

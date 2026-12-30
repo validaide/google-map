@@ -14,7 +14,7 @@ use Ivory\GoogleMap\Service\Elevation\Response\ElevationResult;
 
 class ElementNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DistanceMatrixElement
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DistanceMatrixElement
     {
         $element = new DistanceMatrixElement();
 
@@ -27,8 +27,15 @@ class ElementNormalizer extends Normalizer
         return $element;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DistanceMatrixElement::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DistanceMatrixElement::class => true,
+        ];
     }
 }

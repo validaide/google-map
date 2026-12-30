@@ -12,13 +12,20 @@ class DistanceNormalizer implements DenormalizerAwareInterface, DenormalizerInte
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Distance
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Distance
     {
         return new Distance(floatval($data['value']), $data['text']);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Distance::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Distance::class => true,
+        ];
     }
 }

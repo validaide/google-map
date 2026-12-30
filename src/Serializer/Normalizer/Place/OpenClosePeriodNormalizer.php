@@ -15,7 +15,7 @@ class OpenClosePeriodNormalizer implements DenormalizerAwareInterface, Denormali
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): OpenClosePeriod
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): OpenClosePeriod
     {
         $place = new OpenClosePeriod();
 
@@ -25,8 +25,15 @@ class OpenClosePeriodNormalizer implements DenormalizerAwareInterface, Denormali
         return $place;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return OpenClosePeriod::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            OpenClosePeriod::class => true,
+        ];
     }
 }

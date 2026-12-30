@@ -12,7 +12,7 @@ class ReviewNormalizer implements DenormalizerAwareInterface, DenormalizerInterf
 {
     use DenormalizerAwareTrait;
 
-    public function denormalize($data, $type, $format = null, array $context = []): Review
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): Review
     {
         $place = new Review();
 
@@ -26,8 +26,15 @@ class ReviewNormalizer implements DenormalizerAwareInterface, DenormalizerInterf
         return $place;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return Review::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            Review::class => true,
+        ];
     }
 }

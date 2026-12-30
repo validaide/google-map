@@ -10,7 +10,7 @@ use Ivory\GoogleMap\Service\Direction\Response\DirectionRoute;
 
 class RouteNormalizer extends Normalizer
 {
-    public function denormalize($data, $type, $format = null, array $context = []): DirectionRoute
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): DirectionRoute
     {
         $route = new DirectionRoute();
 
@@ -30,8 +30,15 @@ class RouteNormalizer extends Normalizer
         return $route;
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return DirectionRoute::class === $type;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [
+            DirectionRoute::class => true,
+        ];
     }
 }
