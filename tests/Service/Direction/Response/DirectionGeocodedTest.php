@@ -21,12 +21,21 @@ use PHPUnit\Framework\TestCase;
  */
 class DirectionGeocodedTest extends TestCase
 {
-    private DirectionGeocoded $geocodedWaypoint;
+    private ?DirectionGeocoded $geocodedWaypoint = null;
 
     protected function setUp(): void
     {
         $this->geocodedWaypoint = new DirectionGeocoded();
     }
+
+    protected function tearDown(): void
+    {
+        $this->geocodedWaypoint = null;
+    }
+
+    /*****************************************************************************/
+    /* Tests
+    /*****************************************************************************/
 
     public function testDefaultState()
     {
@@ -72,6 +81,15 @@ class DirectionGeocodedTest extends TestCase
         $this->assertTrue($this->geocodedWaypoint->hasTypes());
         $this->assertTrue($this->geocodedWaypoint->hasType($type));
         $this->assertSame($types, $this->geocodedWaypoint->getTypes());
+    }
+
+    public function testSetTypesToNullClearsTypes()
+    {
+        $this->geocodedWaypoint->setTypes([DirectionGeocodedType::AIRPORT]);
+        $this->geocodedWaypoint->setTypes(null);
+
+        $this->assertFalse($this->geocodedWaypoint->hasTypes());
+        $this->assertSame([], $this->geocodedWaypoint->getTypes());
     }
 
     public function testAddTypes()

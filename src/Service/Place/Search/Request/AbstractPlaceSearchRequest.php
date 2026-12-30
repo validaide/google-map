@@ -192,6 +192,6 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     private function buildCoordinate(Coordinate $place): string
     {
-        return $place->getLatitude().','.$place->getLongitude();
+        return Coordinate::formatDegrees($place->getLatitude()).','.Coordinate::formatDegrees($place->getLongitude());
     }
 }

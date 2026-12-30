@@ -37,6 +37,6 @@ class CoordinateLocation implements LocationInterface
 
     public function buildQuery(): string
     {
-        return $this->coordinate->getLatitude().','.$this->coordinate->getLongitude();
+        return Coordinate::formatDegrees($this->coordinate->getLatitude()).','.Coordinate::formatDegrees($this->coordinate->getLongitude());
     }
 }

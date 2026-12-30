@@ -20,12 +20,25 @@ use PHPUnit\Framework\TestCase;
  */
 class CoordinateTest extends TestCase
 {
-    private Coordinate $coordinate;
+    private ?Coordinate $coordinate = null;
 
     protected function setUp(): void
     {
+        parent::setUp();
+
         $this->coordinate = new Coordinate();
     }
+
+    protected function tearDown(): void
+    {
+        $this->coordinate = null;
+
+        parent::tearDown();
+    }
+
+    /*****************************************************************************/
+    /* Tests
+    /*****************************************************************************/
 
     public function testInheritance()
     {
@@ -69,5 +82,31 @@ class CoordinateTest extends TestCase
         $this->coordinate->setNoWrap(false);
 
         $this->assertFalse($this->coordinate->isNoWrap());
+    }
+
+    /**
+     * @dataProvider formatDegreesProvider
+     */
+    public function testFormatDegrees(float $degrees, int $decimals, string $expected)
+    {
+        // Act
+        $formatted = Coordinate::formatDegrees($degrees, $decimals);
+
+        // Assert
+        $this->assertSame($expected, $formatted);
+    }
+
+    public static function formatDegreesProvider(): array
+    {
+        return [
+            'below 0.0001 has no E-notation'  => [-0.00005, 7, '-0.00005'],
+            'positive below 0.0001'           => [0.00005, 7, '0.00005'],
+            'trailing zeros are trimmed'      => [1.2, 7, '1.2'],
+            'whole number has no decimals'    => [10.0, 7, '10'],
+            'zero'                            => [0.0, 7, '0'],
+            'negative zero after rounding'    => [-0.00000001, 7, '0'],
+            'rounded to the given decimals'   => [1.23456781, 6, '1.234568'],
+            'no decimals keeps trailing zero' => [100.0, 0, '100'],
+        ];
     }
 }
